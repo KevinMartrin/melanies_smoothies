@@ -1,5 +1,6 @@
 # Import python packages
 import streamlit as st
+import pandas as pd
 from snowflake.snowpark.functions import col
 
 import requests  
@@ -23,8 +24,13 @@ cnx = st.connection("snowflake")
 session = cnx.session()
 
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('SEARCH_ON'))
-st.dataframe(data=my_dataframe, use_container_width=True)
-st.stop()
+#st.dataframe(data=my_dataframe, use_container_width=True)
+#st.stop()
+
+# ============== Convert the snowlake dataframe to a pandas dataframe ==============
+pd_df = my_dataframe.to_pandas()
+st.dataframe(pd_df)
+st.stop
 
 
 # ================= Agregar un multiselect =================
